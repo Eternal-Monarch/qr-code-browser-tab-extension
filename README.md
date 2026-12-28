@@ -1,0 +1,1 @@
+# qr-browser_tab-scanner
