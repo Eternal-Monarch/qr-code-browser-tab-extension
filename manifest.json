@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "QR Tab Scanner",
+  "version": "3.0.0",
+  "description": "Detects the QR code visible in the current tab, opens its link and saves it with date and time.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Scan QR in this tab"
+  },
+  "host_permissions": [
+    "https://api.ipify.org/*",
+    "https://dns.google/*"
+  ]
+}

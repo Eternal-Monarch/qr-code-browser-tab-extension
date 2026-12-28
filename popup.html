@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+:root{color-scheme:light;--bg:#f2f0ff;--card:#fff;--fg:#1d1645;--mute:#6b6591;--a:#087f78;--b:#e8a01c}
+body.dark{color-scheme:dark;--bg:#110d28;--card:#1d1740;--fg:#efecff;--mute:#a59fce;--a:#0e9a90}
+*{box-sizing:border-box}
+body{width:380px;height:540px;margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:13px "Segoe UI",system-ui,sans-serif}
+header{padding:14px 16px;background:linear-gradient(120deg,var(--a),var(--b));color:#fff;font-size:17px;font-weight:700}
+nav{position:relative;display:flex;margin:10px 12px 0;background:var(--card);border-radius:30px;padding:4px}
+nav button{flex:1;z-index:1;border:0;background:none;color:var(--mute)}
+nav button.on{color:#fff}
+#glider{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:30px;background:var(--a);transition:transform .25s}
+main{flex:1;overflow:auto;padding:12px}
+section[hidden]{display:none}
+button,input{font:inherit;color:var(--fg)}
+button{cursor:pointer;background:var(--card);border:1px solid #8884;border-radius:8px;padding:5px 10px}
+:focus-visible{outline:2px solid var(--b)}
+.finder{padding:22px 16px;text-align:center;border-radius:6px;background:
+linear-gradient(var(--a),var(--a)) 0 0/28px 4px,linear-gradient(var(--a),var(--a)) 0 0/4px 28px,
+linear-gradient(var(--a),var(--a)) 100% 0/28px 4px,linear-gradient(var(--a),var(--a)) 100% 0/4px 28px,
+linear-gradient(var(--b),var(--b)) 0 100%/28px 4px,linear-gradient(var(--b),var(--b)) 0 100%/4px 28px,
+linear-gradient(var(--b),var(--b)) 100% 100%/28px 4px,linear-gradient(var(--b),var(--b)) 100% 100%/4px 28px,var(--card);background-repeat:no-repeat}
+.tools{display:flex;gap:8px;margin:10px 0}
+.tools>*{flex:1}
+.card{background:var(--card);border-radius:10px;padding:10px;margin-bottom:8px;word-break:break-all}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin-bottom:4px}
+.acts{display:flex;gap:6px;margin-top:8px}
+input[type=search]{width:100%;padding:8px 12px;border-radius:8px;border:1px solid #8884;background:var(--card)}
+label.sw{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.sw input{appearance:none;width:42px;height:24px;margin:0;border-radius:20px;background:#8886;position:relative;cursor:pointer;flex:none}
+.sw input::after{content:"";position:absolute;width:18px;height:18px;top:3px;left:3px;border-radius:50%;background:#fff;transition:left .2s}
+.sw input:checked{background:var(--a)}
+.sw input:checked::after{left:21px}
+.info{margin-top:6px;font-size:11px;color:var(--mute)}
+
+body{background:var(--card)}
+header{display:flex;justify-content:space-between;align-items:center;background:none;color:var(--fg);padding:12px 16px 0}
+header span{font-size:11px;font-weight:600;color:#fff;background:var(--a);padding:3px 10px;border-radius:20px}
+nav{order:3;margin:0 12px 10px;background:var(--bg)}
+main{padding:12px 16px}
+#scan{text-align:center}
+#pick{width:100%;padding:11px;border-radius:14px}
+.stage{padding:18px 0 10px;background:radial-gradient(circle at 50% 45%,#12b3a63a,transparent 65%)}
+#rescan{width:164px;height:164px;border:10px solid #12b3a633;background-clip:padding-box;border-radius:44px;background-color:var(--a);color:#fff;font-size:17px;font-weight:700;transition:width .2s,height .2s}
+#rescan svg{display:block;margin:0 auto 6px;width:52px;height:52px;fill:currentColor}
+#scan:has(#results:not(:empty)) #rescan{width:96px;height:96px;font-size:12px;border-radius:28px}
+#scan:has(#results:not(:empty)) svg{width:30px;height:30px}
+#when{font-size:20px;color:var(--mute);letter-spacing:1px;margin:4px 0}
+#status{font-size:16px;font-weight:600;margin:4px 0}
+.ip{color:var(--mute);margin-bottom:12px}
+.stats{display:flex;border:1px solid #8884;border-radius:16px;padding:10px;margin-bottom:10px;color:var(--mute)}
+.stats div{flex:1}
+.stats b{display:block;font-size:20px;color:var(--a)}
+#results{text-align:left}
+.card{background:var(--bg)}
+</style>
+</head>
+<body>
+<header>QR Tab Scanner<span>Stored locally</span></header>
+<nav><span id="glider"></span><button class="on" data-tab="scan">Scan</button><button data-tab="history">History</button><button data-tab="settings">Settings</button></nav>
+<main>
+  <section id="scan">
+    <button id="pick">Scan an image file instead</button>
+    <div class="stage"><button id="rescan"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm2 2v4h4V5zM13 3h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zM13 13h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"/></svg>Scan</button></div>
+    <div id="when">--:--:--</div>
+    <div id="status">Ready to scan</div>
+    <div class="ip">Public IP: <span id="ip">shown after a scan</span></div>
+    <div id="results"></div>
+    <div class="stats"><div><b id="total">0</b>Saved scans</div><div><b id="today">0</b>Today</div></div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </section>
+  <section id="history" hidden>
+    <input type="search" id="search" placeholder="Search saved scans">
+    <div class="tools"><button id="export">Export CSV</button><button id="clear">Clear all</button></div>
+    <div id="list"></div>
+  </section>
+  <section id="settings" hidden></section>
+</main>
+<script src="jsQR.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
